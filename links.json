@@ -1,0 +1,30 @@
+{
+  "pengaturan": {
+    "sekolah": "smpn 52 bekasi",
+    "judul": "PSAS",
+    "subjudul": "Penilaian Sumatif Akhir Jenjang",
+    "warnaUtama": "#000000",
+    "warnaHero": "#000000",
+    "logo": ""
+  },
+  "jadwal": [
+    {
+      "kategori": "sekarang",
+      "mapel": "IPS",
+      "tombol": [
+        {
+          "label": "Kelas 7",
+          "url": ""
+        },
+        {
+          "label": "Kelas 8",
+          "url": ""
+        },
+        {
+          "label": "Kelas 9",
+          "url": ""
+        }
+      ]
+    }
+  ]
+}
