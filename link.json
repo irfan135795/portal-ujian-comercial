@@ -1,0 +1,37 @@
+{
+  "pengaturan": {
+    "sekolah": "SMP NEGERI CONTOH",
+    "judul": "PSAS Genap",
+    "subjudul": "Penilaian Sumatif Akhir Semester",
+    "warnaUtama": "#f37021",
+    "warnaHero": "#fff4e0"
+  },
+  "jadwal": [
+    {
+      "kategori": "sekarang",
+      "mapel": "Pendidikan Agama",
+      "tombol": [
+        { "label": "Islam", "url": "" },
+        { "label": "Kristen", "url": "" }
+      ]
+    },
+    {
+      "kategori": "sekarang",
+      "mapel": "Pendidikan Pancasila",
+      "tombol": [
+        { "label": "Kelas 7", "url": "" },
+        { "label": "Kelas 8", "url": "" },
+        { "label": "Kelas 9", "url": "" }
+      ]
+    },
+    {
+      "kategori": "berikutnya",
+      "mapel": "Ilmu Pengetahuan Sosial (IPS)",
+      "tombol": [
+        { "label": "Kelas 7", "url": "" },
+        { "label": "Kelas 8", "url": "" },
+        { "label": "Kelas 9", "url": "" }
+      ]
+    }
+  ]
+}
