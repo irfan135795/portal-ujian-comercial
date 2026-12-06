@@ -22,7 +22,7 @@
         padding: 0 20px;
       }
       .nav {
-        padding: 16px 0;
+        padding: 14px 0;
         border-bottom: 1px solid #eaeaea;
         background: #fff;
       }
@@ -31,7 +31,18 @@
         align-items: center;
         justify-content: space-between;
       }
-      .logo {
+      .brand-box {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      #tampil-logo {
+        height: 44px;
+        width: auto;
+        object-fit: contain;
+        display: none;
+      }
+      .logo-text {
         font-size: 1.25rem;
         font-weight: 800;
         letter-spacing: 0.5px;
@@ -141,6 +152,7 @@
       }
       input[type='text'],
       input[type='password'],
+      input[type='file'],
       select {
         width: 100%;
         box-sizing: border-box;
@@ -148,6 +160,7 @@
         border: 1px solid #bbb;
         border-radius: 5px;
         font-size: 0.92rem;
+        background: #fff;
       }
       input[type='color'] {
         width: 100%;
@@ -171,7 +184,10 @@
     <!-- NAVIGASI -->
     <nav class="nav">
       <div class="container">
-        <span class="logo" id="tampil-sekolah">NAMA SEKOLAH</span>
+        <div class="brand-box">
+          <img id="tampil-logo" src="" alt="Logo Sekolah" />
+          <span class="logo-text" id="tampil-sekolah">NAMA SEKOLAH</span>
+        </div>
         <div class="nav-links">
           <a href="#jadwal">Jadwal Ujian</a>
         </div>
@@ -198,7 +214,7 @@
       <div id="panelAdmin">
         <h3 style="margin-top: 0;">⚙️ Panel Admin Portal Ujian</h3>
 
-        <!-- 1. KONEKSI GITHUB (DISIMPAN LOKAL DI BROWSER ADMIN) -->
+        <!-- 1. KONEKSI GITHUB -->
         <div class="admin-section">
           <h4>1. Koneksi Repository GitHub (Otomatis Tersimpan di Browser Ini)</h4>
           <div class="grid-2">
@@ -217,10 +233,20 @@
           </div>
         </div>
 
-        <!-- 2. IDENTITAS & TAMPILAN SEKOLAH -->
+        <!-- 2. IDENTITAS, LOGO & WARNA -->
         <div class="admin-section">
-          <h4>2. Identitas Sekolah & Warna Tema</h4>
+          <h4>2. Identitas Sekolah, Logo & Warna Tema</h4>
           <div class="grid-2">
+            <div>
+              <label>Upload Logo Sekolah (PNG/JPG):</label>
+              <input type="file" id="input-logo-file" accept="image/*" onchange="previewLogoLokal(event)" />
+              <div style="margin-top: 6px; display: flex; align-items: center; gap: 8px;">
+                <img id="preview-logo-admin" src="" style="height: 36px; display: none; border: 1px solid #ddd; padding: 2px; border-radius: 4px;" />
+                <button type="button" id="btn-hapus-logo" onclick="hapusLogo()" class="btn-kecil" style="background: #dc3545; padding: 4px 10px; font-size: 0.78rem; display: none;">
+                  Hapus Logo
+                </button>
+              </div>
+            </div>
             <div>
               <label>Nama Sekolah:</label>
               <input type="text" id="set-sekolah" oninput="updateIdentitas()" />
@@ -281,16 +307,17 @@
           judul: 'PSAS Genap',
           subjudul: 'Penilaian Sumatif Akhir Semester',
           warnaUtama: '#f37021',
-          warnaHero: '#fff4e0'
+          warnaHero: '#fff4e0',
+          logo: ''
         },
         jadwal: []
       };
 
+      let fileLogoBase64 = null; // Menyimpan file gambar baru yang dipilih admin
       const isAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
 
       if (isAdmin) {
         document.getElementById('panelAdmin').style.display = 'block';
-        // Otomatis deteksi username & repo dari URL github.io jika belum diisi
         const hostParts = window.location.hostname.split('.');
         const pathParts = window.location.pathname.split('/').filter(Boolean);
         const autoUser = hostParts[1] === 'github' ? hostParts[0] : '';
@@ -315,7 +342,7 @@
         }
       }
 
-      // 2. Terapkan identitas & render tombol siswa
+      // 2. Render tampilan utama siswa
       function renderTampilanSiswa() {
         const p = appData.pengaturan;
         document.getElementById('page-title').innerText = `${p.judul} - ${p.sekolah}`;
@@ -323,6 +350,15 @@
         document.getElementById('tampil-judul').innerText = p.judul;
         document.getElementById('tampil-subjudul').innerText = p.subjudul;
         document.getElementById('tampil-footer').innerText = `© ${new Date().getFullYear()} ${p.sekolah}`;
+
+        // Tampilkan logo jika ada
+        const imgLogo = document.getElementById('tampil-logo');
+        if (p.logo) {
+          imgLogo.src = p.logo.startsWith('data:') ? p.logo : `${p.logo}?t=${Date.now()}`;
+          imgLogo.style.display = 'block';
+        } else {
+          imgLogo.style.display = 'none';
+        }
 
         document.documentElement.style.setProperty('--warna-utama', p.warnaUtama);
         document.documentElement.style.setProperty('--warna-hero', p.warnaHero);
@@ -361,7 +397,36 @@
         });
       }
 
-      // 3. Render form admin
+      // 3. Preview & Hapus Logo di Admin
+      function previewLogoLokal(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const dataUrl = e.target.result;
+          // Ambil bagian base64 murni untuk di-upload ke GitHub
+          fileLogoBase64 = dataUrl.split(',')[1];
+          appData.pengaturan.logo = dataUrl; // Preview langsung di halaman
+
+          const prevAdmin = document.getElementById('preview-logo-admin');
+          prevAdmin.src = dataUrl;
+          prevAdmin.style.display = 'inline-block';
+          document.getElementById('btn-hapus-logo').style.display = 'inline-block';
+          renderTampilanSiswa();
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function hapusLogo() {
+        fileLogoBase64 = null;
+        appData.pengaturan.logo = '';
+        document.getElementById('input-logo-file').value = '';
+        document.getElementById('preview-logo-admin').style.display = 'none';
+        document.getElementById('btn-hapus-logo').style.display = 'none';
+        renderTampilanSiswa();
+      }
+
+      // 4. Render form admin
       function renderEditorAdmin() {
         const p = appData.pengaturan;
         document.getElementById('set-sekolah').value = p.sekolah;
@@ -369,6 +434,13 @@
         document.getElementById('set-subjudul').value = p.subjudul;
         document.getElementById('set-warna-utama').value = p.warnaUtama;
         document.getElementById('set-warna-hero').value = p.warnaHero;
+
+        if (p.logo) {
+          const prevAdmin = document.getElementById('preview-logo-admin');
+          prevAdmin.src = p.logo.startsWith('data:') ? p.logo : `${p.logo}?t=${Date.now()}`;
+          prevAdmin.style.display = 'inline-block';
+          document.getElementById('btn-hapus-logo').style.display = 'inline-block';
+        }
 
         const container = document.getElementById('daftar-editor-mapel');
         container.innerHTML = '';
@@ -450,7 +522,32 @@
         renderEditorAdmin();
       }
 
-      // 4. Simpan ke GitHub
+      // Helper upload file ke GitHub API
+      async function uploadFileGitHub(user, repo, token, path, contentBase64, message) {
+        const apiUrl = `https://api.github.com/repos/${user}/${repo}/contents/${path}`;
+        let sha = null;
+        const getRes = await fetch(apiUrl, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        }
+
+        const bodyPayload = { message, content: contentBase64 };
+        if (sha) bodyPayload.sha = sha;
+
+        return fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(bodyPayload)
+        });
+      }
+
+      // 5. Simpan Logo (jika ada) & links.json ke GitHub
       async function simpanKeGitHub() {
         const user = document.getElementById('gh-user').value.trim();
         const repo = document.getElementById('gh-repo').value.trim();
@@ -469,32 +566,36 @@
         btn.disabled = true;
 
         try {
-          const apiUrl = `https://api.github.com/repos/${user}/${repo}/contents/links.json`;
-          const getRes = await fetch(apiUrl, {
-            headers: { Authorization: `Bearer ${token}` }
-          });
-          if (!getRes.ok) throw new Error('File links.json atau repo tidak ditemukan');
-          const fileData = await getRes.json();
+          // Jika admin memilih file logo baru, upload sebagai logo.png ke GitHub
+          if (fileLogoBase64) {
+            const logoRes = await uploadFileGitHub(
+              user,
+              repo,
+              token,
+              'logo.png',
+              fileLogoBase64,
+              'Upload logo sekolah dari Panel Admin'
+            );
+            if (!logoRes.ok) throw new Error('Gagal meng-upload logo sekolah');
+            appData.pengaturan.logo = 'logo.png';
+            fileLogoBase64 = null;
+          }
 
+          // Simpan data pengaturan & jadwal ke links.json
           const jsonStr = JSON.stringify(appData, null, 2);
-          const contentBase64 = btoa(unescape(encodeURIComponent(jsonStr)));
-
-          const updateRes = await fetch(apiUrl, {
-            method: 'PUT',
-            headers: {
-              Authorization: `Bearer ${token}`,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              message: 'Update portal ujian dari Panel Admin',
-              content: contentBase64,
-              sha: fileData.sha
-            })
-          });
+          const jsonBase64 = btoa(unescape(encodeURIComponent(jsonStr)));
+          const updateRes = await uploadFileGitHub(
+            user,
+            repo,
+            token,
+            'links.json',
+            jsonBase64,
+            'Update portal ujian & logo dari Panel Admin'
+          );
 
           if (updateRes.ok) {
             renderTampilanSiswa();
-            alert('✅ Berhasil disimpan! Perubahan akan aktif di halaman siswa dalam ±30 detik.');
+            alert('✅ Berhasil disimpan! Logo, tampilan, dan link siswa akan aktif dalam ±30 detik.');
           } else {
             alert('❌ Gagal menyimpan. Periksa kembali GitHub Token Anda.');
           }
