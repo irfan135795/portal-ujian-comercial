@@ -4,7 +4,7 @@
     "judul": "TKA",
     "subjudul": "Test Kompetensi Akademik",
     "warnaUtama": "#f37021",
-    "warnaHero": "#fff4e0",
+    "warnaHero": "#15f312",
     "logo": "logo.png"
   },
   "jadwal": [
@@ -13,15 +13,15 @@
       "mapel": "Matematika",
       "tombol": [
         {
-          "label": "grade 7",
+          "label": "Kelas 7",
           "url": ""
         },
         {
-          "label": "grade 8",
+          "label": "Kelas 8",
           "url": ""
         },
         {
-          "label": "grade 9",
+          "label": "Kelas 9",
           "url": ""
         }
       ]
