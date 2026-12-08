@@ -6,5 +6,24 @@
     "warnaUtama": "#000000",
     "warnaHero": "#1a7edb"
   },
-  "jadwal": []
+  "jadwal": [
+    {
+      "kategori": "sekarang",
+      "mapel": "Mata Pelajaran Baru",
+      "tombol": [
+        {
+          "label": "Kelas 7",
+          "url": ""
+        },
+        {
+          "label": "Kelas 8",
+          "url": "https://irfan135795.github.io/CBT-SMPN-52-FULLNAME-SISWA/?room=iad-xbuxsr&bc=1&ass=1&hss=0&hsec=60&ec=1&ci=30&wm=e&token=LQQ8VX&n=25&ts=1796714005062"
+        },
+        {
+          "label": "Kelas 9",
+          "url": ""
+        }
+      ]
+    }
+  ]
 }
