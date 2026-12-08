@@ -1,10 +1,10 @@
 {
   "pengaturan": {
-    "sekolah": "SMPN 52",
+    "sekolah": "SMPN 52 BEKASI ",
     "judul": "TKA",
-    "subjudul": "TEST KOMPETENSI AKADEMIK",
-    "warnaUtama": "#000000",
-    "warnaHero": "#1a7edb"
+    "subjudul": "TETST KOMPETENSI AKADEMIK",
+    "warnaUtama": "#d719a4",
+    "warnaHero": "#2e76ea"
   },
   "jadwal": [
     {
@@ -17,7 +17,7 @@
         },
         {
           "label": "Kelas 8",
-          "url": "https://irfan135795.github.io/CBT-SMPN-52-FULLNAME-SISWA/?room=iad-xbuxsr&bc=1&ass=1&hss=0&hsec=60&ec=1&ci=30&wm=e&token=LQQ8VX&n=25&ts=1796714005062"
+          "url": "https://irfan135795.github.io/CBT-SMPN-52-FULLNAME-SISWA/?room=iad-xbuxsr&bc=1&ass=1&hss=0&hsec=60&ec=1&ci=30&wm=e&token=LQQ8VX&n=25&ts=1796714158374"
         },
         {
           "label": "Kelas 9",
