@@ -1,10 +1,10 @@
 {
   "pengaturan": {
     "sekolah": "SMPN 52 BEKASI",
-    "judul": "TKA",
-    "subjudul": "Test Kompetensi Akademik",
-    "warnaUtama": "#463e39",
-    "warnaHero": "#da9410",
+    "judul": "PSAS Genap",
+    "subjudul": "Penilaian Sumatif Akhir Semester",
+    "warnaUtama": "#f37021",
+    "warnaHero": "#fff4e0",
     "logo": "logo.png"
   },
   "jadwal": [
@@ -13,15 +13,15 @@
       "mapel": "Matematika",
       "tombol": [
         {
-          "label": "Kelas 7",
+          "label": "grade 7",
           "url": ""
         },
         {
-          "label": "Kelas 8",
-          "url": "https://irfan135795.github.io/CBT-SMPN-52-FULLNAME-SISWA/?room=iad-xbuxsr&bc=1&ass=1&hss=1&hsec=90&ec=1&ci=30&wm=e&token=LQQ8VX&n=25&ts=1796727175329"
+          "label": "grade 8",
+          "url": ""
         },
         {
-          "label": "Kelas 9",
+          "label": "grade 9",
           "url": ""
         }
       ]
