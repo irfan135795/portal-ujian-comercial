@@ -1,11 +1,10 @@
 {
   "pengaturan": {
-    "sekolah": "smpn 52 bekasi",
-    "judul": "PSAS",
-    "subjudul": "Penilaian Sumatif Akhir Jenjang",
-    "warnaUtama": "#2264ce",
-    "warnaHero": "#0fe3ff",
-    "logo": ""
+    "sekolah": "SMPN 52 BEKASI",
+    "judul": "TKA ",
+    "subjudul": "TEST KEMAMPUAN AKADEIK",
+    "warnaUtama": "#4c2710",
+    "warnaHero": "#d2cabc"
   },
   "jadwal": [
     {
