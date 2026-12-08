@@ -1,10 +1,11 @@
 {
   "pengaturan": {
     "sekolah": "SMPN 52 BEKASI",
-    "judul": "TKA ",
-    "subjudul": "TEST KEMAMPUAN AKADEIK",
-    "warnaUtama": "#4c2710",
-    "warnaHero": "#d2cabc"
+    "judul": "TKA",
+    "subjudul": "TEST KEMAMPUAN AKADEMIK",
+    "warnaUtama": "#2128f2",
+    "warnaHero": "#ecb351",
+    "logo": "logo.png"
   },
   "jadwal": [
     {
@@ -17,7 +18,7 @@
         },
         {
           "label": "Kelas 8",
-          "url": ""
+          "url": "https://irfan135795.github.io/CBT-SMPN-52-ANTI-CHEAT/?room=iad-xbuxsr&bc=1&ass=1&hss=0&ec=1&ci=30&token=LQQ8VX&n=25&ts=1796710916976"
         },
         {
           "label": "Kelas 9",
